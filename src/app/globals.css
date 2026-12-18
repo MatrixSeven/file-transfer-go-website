@@ -15,7 +15,7 @@ button:not(:disabled), summary { cursor: pointer; }
 .head-inner, .brand, .nav, .actions, .github, .button, .hero-actions, .more, .eyebrow, .terminal span, .site-foot .wrap {
   display: flex; align-items: center;
 }
-.head-inner { height: var(--head); justify-content: space-between; }
+.head-inner { white-space: nowrap; height: var(--head); justify-content: space-between; }
 .brand { gap: 9px; font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
 .plane-mark { background: url("./icon.svg") center / contain no-repeat; width: 39px; height: 40px; }
 .nav { gap: clamp(23px, 3vw, 42px); font-size: 15px; font-weight: 500; color: #384461; }
@@ -73,6 +73,12 @@ summary::-webkit-details-marker { display: none; }
 @media (min-width:1725px) {
   .sky { background-size: 1725px 690px; mask-image: linear-gradient(90deg,transparent calc(50% - 864px),black calc(50% - 660px), black calc(50% + 660px), transparent calc(50% + 864px)); }
 }
+@media(min-width:901px) and (max-width:1150px) {
+  .head-inner { gap: 15px; }
+  .nav { gap: 19px; font-size: 14px; }
+  .actions { gap: 17px; }
+  .github span { display: none; }
+}
 @media(max-width:1100px) {
   .wrap { width: 91%; }
   .features { gap: 14px; }
@@ -125,4 +131,49 @@ summary::-webkit-details-marker { display: none; }
   .github { display: none; }
   .hero-actions .button { padding: 0 14px; }
   .hero p { font-size: 14px; }
+}
+
+.nas { padding-block: 0 60px; }
+.nas h2 { font-size: clamp(26px,2.4vw,34px); font-weight: 700; letter-spacing: -.03em; }
+.nas p { color: var(--body); line-height: 1.8; }
+.nas > p { margin: 10px 0 32px; }
+.nas-grid { display: grid; grid-template-columns: 1fr 47%; gap: 6%; align-items: center; }
+.nas h3 { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 18px; }
+.nas-features { display: grid; gap: 24px; }
+.nas-features a { display: flex; gap: 16px; }
+.nas-features a > svg { flex: none; color: var(--blue); margin-top: 3px; }
+.nas-features h3 svg { color: #8393ae; }
+.nas-features a:hover h3, .nas-features a:hover h3 svg { color: var(--blue); }
+.nas-features p { margin-top: 5px; font-size: 15px; }
+.nas-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--body); margin-top: 28px; font-size: 14px; }
+.routes { background: linear-gradient(130deg,#eff7ff,#e9f2ff); border-radius: 22px; padding: clamp(24px, 3vw, 40px); }
+.routes h3 { justify-content: space-between; font-size: 21px; }
+.routes small { font-size: 13px; font-weight: 500; color: #536a87; }
+.scenarios { display: grid; grid-template-columns: 1fr 1.2fr 1fr; background: #dae9fd; border-radius: 11px; padding: 4px; margin-top: 20px; }
+.scenarios button { color: #314c73; border-radius: 8px; font-size: 14px; padding: 10px 0; }
+.scenarios [aria-pressed=true] { background: white; color: #114fe2; font-weight: 600; box-shadow: 0 3px 7px #244b8c12; }
+.pathway { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 34px 0 25px; }
+.pathway span { display: grid; justify-items: center; gap: 9px; font-size: 14px; font-weight: 600; }
+.pathway svg { color: var(--blue); width: 52px; height: 52px; padding: 11px; background: white; border-radius: 16px; box-shadow: 0 5px 15px #235ad312; }
+.pathway i { flex: 1; border-top: 2px dashed #86b5ff; margin-bottom: 30px; }
+.pathway[data-paused=true] i { border-color: #a3afc1; }
+.pathway[data-paused=true] span:nth-child(3) svg { color: #b35c00; }
+.routes p { min-height: 5.4em; font-size: 15px; color: #3e5778; }
+.routes .more { margin-top: 12px; }
+@media(max-width:980px) {
+  .nas-grid { grid-template-columns: 1fr; gap: 28px; }
+  .nas-features { grid-template-columns: 1fr 1fr; }
+  .routes p { min-height: 3.6em; }
+}
+@media(max-width:740px) {
+  .nas { padding-bottom: 38px; }
+  .nas h2 { font-size: clamp(21px,5.8vw,26px); }
+  .nas-features { grid-template-columns: 1fr; }
+  .nas-features a { gap: 10px; }
+  .routes { padding: 22px 16px; }
+  .routes h3 { font-size: 18px; }
+  .routes p { min-height: 5.4em; }
+  .pathway span, .scenarios button { font-size: 13px; }
+  .pathway svg { width: 44px; height: 44px; padding: 9px; }
+  .pathway { margin-block: 24px 18px; }
 }

@@ -67,6 +67,7 @@ export default function HelpPageClient({ sections }: { sections: HelpSection[] }
           <h1>帮助文档</h1>
           <p>从第一次传文件，到解决连接和部署问题。</p>
           <div className={styles.shortcuts}>
+            <a href="#nas-setup">NAS 私有部署 <ArrowRight size={14}/></a>
             <a href="#p2p-fail">P2P 连不上 <ArrowRight size={14}/></a>
             <a href="#receive-stuck">传输卡在 0% <ArrowRight size={14}/></a>
             <a href="#ws-error">WebSocket 1006 <ArrowRight size={14}/></a>

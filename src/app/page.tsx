@@ -1,17 +1,29 @@
-import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Network, Terminal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronDown, Network, Terminal, KeyRound, Gauge, Radio, FileCheck2 } from "lucide-react";
+import TransferRoutes from "@/components/TransferRoutes";
 import Link from "next/link";
 import { appURL, projectURL } from "@/lib/config";
 import { Header, Footer } from "@/components/SiteFrame";
 
 export const metadata = {
   title: "文件快传 · 跨设备传文件，打开浏览器就行",
-  description: "电脑和手机之间用取件码传文件、发消息、共享桌面。开源的 WebRTC 传输工具，支持自行部署。查看 P2P 连接、文件接收和部署排查指南。",
+  description: "电脑和手机之间用取件码传文件、发消息、共享桌面。支持 NAS 私有部署。了解局域网路径探测、自动 WS 回退、大文件断点续传和后台权限配置。",
 };
 
 const features = [
   ["文件传输", "把照片和大文件发到另一台设备，按需选择接收。", "send-files"],
   ["图文消息", "互发链接和文字，也能直接粘贴截图发给对方。", "messages"],
   ["桌面共享", "共享窗口或整个屏幕，方便远程演示和排查问题。", "share-screen"],
+];
+
+const selfHosting = [
+  { icon: KeyRound, title: "功能开关与独立密码", id: "room-access",
+    body: "文件、图文消息、桌面共享可分别开关。建房可共用全局密码，也可按类型设置独立密码。" },
+  { icon: Radio, title: "局域网探测与自动回退", id: "lan-detection",
+    body: "识别直连和中继路径。文件或消息首次直连失败，可自动转到 WS，也可先询问用户。" },
+  { icon: Gauge, title: "自定义中继与带宽管理", id: "ws-policy",
+    body: "配置自己的 STUN / TURN 服务，单独控制 WS 的文件大小、带宽、每日流量和并发房间数。" },
+  { icon: FileCheck2, title: "大文件传输与断点续传", id: "large-files",
+    body: "分片传输并校验完整性。浏览器支持直接写入磁盘时，断线后可从已保存的进度继续。" },
 ];
 
 const questions = [
@@ -31,7 +43,7 @@ export default function OfficialPage() {
         <div className="wrap">
           <span className="eyebrow"><Network size={16}/> 开源的 P2P 传输工具</span>
           <h1>跨设备传文件，<br/>只需一个<span>取件码</span></h1>
-          <p>电脑、手机打开浏览器就能互传。<br/>无需安装，无需注册，支持自行部署。</p>
+          <p>电脑、手机打开浏览器就能互传。<br/>免安装、免注册，支持 NAS 私有部署。</p>
           <div className="hero-actions">
             <a className="button" href={appURL}>开始传输 <ArrowRight size={20}/></a>
             <Link className="button secondary" href="/help/"><BookOpen size={19}/> 使用指南</Link>
@@ -44,6 +56,25 @@ export default function OfficialPage() {
             <div className="feature-art" aria-hidden="true"/>
             <div><h2>{title} <ArrowUpRight size={19}/></h2><p>{body}</p></div>
           </Link>)}
+        </section>
+        <section id="nas" className="nas">
+          <h2>把文件快传部署到自己的 NAS</h2>
+          <p>一台 NAS 运行服务，家里的电脑和手机打开同一个内网地址就能互传。</p>
+          <div className="nas-grid">
+            <div className="nas-features">
+              {selfHosting.map(({ icon: Icon, title, body, id }) => (
+                <Link key={id} href={"/help/#" + id}>
+                  <Icon aria-hidden="true" size={22}/>
+                  <div><h3>{title} <ArrowUpRight size={16}/></h3><p>{body}</p></div>
+                </Link>
+              ))}
+            </div>
+            <TransferRoutes/>
+          </div>
+          <div className="nas-note">
+            <span>高级功能以 feature/ws 开发版为准，请先核对所用版本。</span>
+            <Link href="/help/#nas-setup" className="more">NAS 部署与版本说明 <ArrowRight size={16}/></Link>
+          </div>
         </section>
         <section className="questions" id="questions">
           <div>
@@ -59,8 +90,8 @@ export default function OfficialPage() {
             </details>)}</div>
         </section>
         <section className="deploy" id="deploy">
-          <div><h2>在自己的服务器上运行</h2>
-            <p>通过 Docker 或可执行文件部署，让家人和同事用同一个地址传文件。</p>
+          <div><h2>用 Docker 或二进制文件部署</h2>
+            <p>先在本机试传一个小文件。部署到局域网时，再按需设置监听地址、端口和访问范围。</p>
             <Link className="button small" href="/help/#deployment">部署指南 <ArrowRight size={17}/></Link>
             <a className="more" href={projectURL + "/releases"}>下载发布版 <ArrowUpRight size={16}/></a>
           </div>

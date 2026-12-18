@@ -9,6 +9,7 @@ import { appURL, projectURL } from "@/lib/config";
 const nav = [
   ["首页", "/"],
   ["功能介绍", "/#features"],
+  ["NAS 私有部署", "/#nas"],
   ["常见问题", "/#questions"],
   ["自行部署", "/#deploy"],
   ["帮助文档", "/help/"],

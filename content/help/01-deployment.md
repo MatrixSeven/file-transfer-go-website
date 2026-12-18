@@ -3,7 +3,7 @@ title: 自行部署
 order: 4
 ---
 
-本机试用可直接运行 Docker 镜像。已有服务器可选择 Docker Compose 或发布版二进制文件。两台设备只需访问同一份服务。
+本机试用可直接运行 Docker 镜像。已有服务器可选择 Docker Compose 或发布版二进制文件。两台设备只需访问同一份服务。在家庭网络中使用时，请先看 [NAS 私有部署与版本说明](#nas-setup)。
 
 ## Docker 部署 {#docker-deployment}
 
